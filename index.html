@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ismail Adrian Putra Yuniardi — Electrical Automation Engineer</title>
+  <meta name="description" content="Engineering portfolio of Ismail Adrian Putra Yuniardi — Electrical Automation Engineer specializing in power plant control & instrumentation, relay interfacing, and computer-vision automation." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #1f2937;
+      --border-light: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.12);
+      --radius: 12px;
+      --max-w: 1060px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 0.9rem; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    main { max-width: var(--max-w); margin: 0 auto; padding: 0 20px 80px; }
+    section { padding-top: 64px; }
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h2 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 24px; }
+
+    .hero { padding-top: 64px; padding-bottom: 24px; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-soft);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .status-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.8px; margin-bottom: 14px; }
+    .hero h1 span { color: var(--accent); }
+    .hero-desc { max-width: 740px; color: var(--muted); font-size: 1.05rem; margin-bottom: 26px; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 38px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #0b1120; }
+    .btn-primary:hover { background: #7dd3fc; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border-light); }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    .stat-val { font-size: 1.55rem; font-weight: 800; color: var(--text); line-height: 1.2; }
+    .stat-val.cyan { color: var(--accent); }
+    .stat-val.amber { color: var(--amber); }
+    .stat-val.green { color: var(--green); }
+    .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+
+    .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+    .card h3 { font-size: 1.08rem; font-weight: 700; color: var(--text); }
+    .org { color: var(--accent); font-size: 0.9rem; font-weight: 600; margin-top: 2px; }
+    .badge { font-size: 0.76rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .card ul { margin-left: 18px; margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
+    .card li { margin-bottom: 6px; }
+    .card li strong { color: var(--text); }
+
+    .flagship {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.98) 0%, rgba(15, 23, 42, 0.98) 100%);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .flagship-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 16px; }
+    .flagship-title { font-size: 1.4rem; font-weight: 800; line-height: 1.25; }
+    .flagship-sub { color: var(--amber); font-size: 0.9rem; font-weight: 600; margin-top: 4px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--border-light); padding-bottom: 14px; margin-bottom: 20px; }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border-light);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .metric-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .mini-metric { background: rgba(11, 17, 32, 0.7); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .mini-metric .val { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
+    .mini-metric .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin-top: 8px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    td.highlight { color: var(--green); font-weight: 700; }
+
+    .pipeline-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+    .step-box { background: rgba(11, 17, 32, 0.7); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .step-num { font-size: 0.74rem; font-weight: 700; color: var(--amber); text-transform: uppercase; margin-bottom: 4px; }
+    .step-box h4 { font-size: 0.95rem; margin-bottom: 4px; }
+    .step-box p { font-size: 0.83rem; color: var(--muted); }
+
+    .proj-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .chip { font-size: 0.76rem; font-weight: 600; padding: 3px 9px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .skill-tag { font-size: 0.82rem; padding: 5px 10px; border-radius: 7px; background: var(--surface-2); border: 1px solid var(--border-light); color: var(--text); }
+
+    .edu-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    footer { border-top: 1px solid var(--border); text-align: center; padding: 24px 20px; color: var(--muted); font-size: 0.84rem; }
+
+    @media (max-width: 820px) {
+      .stats-grid, .metric-row, .pipeline-steps { grid-template-columns: repeat(2, 1fr); }
+      .exp-grid, .proj-grid, .skills-grid, .edu-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <div class="brand"><span class="brand-dot"></span>Ismail Adrian</div>
+      <div class="nav-links">
+        <a href="#experience">Experience</a>
+        <a href="#flagship">Flagship Project</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="status-pill">Open to Electrical, Automation &amp; Maintenance Engineer Roles</div>
+      <h1>Ismail Adrian Putra Yuniardi<br /><span>Electrical Automation Engineer</span></h1>
+      <p class="hero-desc">
+        Applied Bachelor (D4) graduate in Automation Engineering Technology from <strong>Institut Teknologi Sepuluh Nopember (ITS)</strong> with ~1 year of power plant industry experience across <strong>PT PLN Nusantara Power</strong> and <strong>PT Lamong Energi Indonesia (PELINDO Group)</strong>. Focused on control panel maintenance, instrumentation calibration, relay interfacing, and industrial computer-vision automation.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#flagship">Explore Flagship Project</a>
+        <a class="btn btn-secondary" href="https://github.com/ismailadrianputrayuniardi" target="_blank" rel="noopener">GitHub Profile</a>
+        <a class="btn btn-secondary" href="https://linkedin.com/in/ismailadrian" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-secondary" href="mailto:ismailadrianputrayuniardi@gmail.com">Email Me</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-val cyan">~1 Year</div>
+          <div class="stat-label">Power Plant Industry Internships (PLTMG &amp; PLTGU)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val green">95.7%</div>
+          <div class="stat-label">YOLOv11n PPE Detection mAP@0.5</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val amber">30 / 30</div>
+          <div class="stat-label">100% Integration Pass Rate (Access Gate)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">3.34 / 4.00</div>
+          <div class="stat-label">GPA — D4 Electrical Automation (ITS)</div>
+        </div>
+      </div>
+    </header>
+
+    <section id="experience">
+      <div class="section-tag">Industry Background</div>
+      <h2>Power Plant Engineering Experience</h2>
+      <div class="exp-grid">
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3>Operational and Engineering Intern</h3>
+              <div class="org">PT Lamong Energi Indonesia (PELINDO Group) — PLTMG</div>
+            </div>
+            <span class="badge">Oct 2025 – Mar 2026</span>
+          </div>
+          <ul>
+            <li>Performed preventive maintenance on <strong>gas-engine power plant (PLTMG) control panels</strong> within the O&amp;M team in compliance with K3 electrical safety standards.</li>
+            <li>Designed a <strong>24 VDC to 220 VAC interposing relay</strong> R&amp;D circuit for safe control-circuit interfacing and signal isolation.</li>
+            <li>Built an industry-partnered real-time PPE compliance and worker ID verification prototype to support automated K3 access control.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3>Control and Instrumentation Intern</h3>
+              <div class="org">PT PLN Nusantara Power, UP Muara Tawar</div>
+            </div>
+            <span class="badge">Feb 2025 – Aug 2025</span>
+          </div>
+          <ul>
+            <li>Performed preventive and corrective maintenance, including field replacement of <strong>temperature sensors and water pH sensors</strong>, for power plant process monitoring.</li>
+            <li>Executed <strong>calibration and functional testing</strong> of temperature and water pH instrumentation to keep accuracy within plant operating tolerances.</li>
+            <li>Assisted the control &amp; instrumentation team in field inspection, reviewing technical documentation, and maintaining calibration logs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="flagship">
+      <div class="section-tag">Final Project Showcase</div>
+      <h2>Automated PPE Detection &amp; Worker ID Verification Gate</h2>
+
+      <div class="flagship">
+        <div class="flagship-header">
+          <div>
+            <div class="flagship-title">Real-Time K3 Compliance &amp; Physical Access Control System</div>
+            <div class="flagship-sub">Industry Partner: PLTMG PT Lamong Energi Indonesia (PELINDO Group)</div>
+          </div>
+          <a class="btn btn-secondary" href="https://github.com/ismailadrianputrayuniardi/ppe-detection-ocr-barrier-gate" target="_blank" rel="noopener">View Repository →</a>
+        </div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="overview">Overview &amp; Pipeline</button>
+          <button class="tab-btn" data-tab="benchmark">YOLOv11 vs. YOLOv8 &amp; OCR</button>
+          <button class="tab-btn" data-tab="hardware">Hardware &amp; Wiring</button>
+          <button class="tab-btn" data-tab="dashboard">HSE Web Dashboard</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-overview">
+          <div class="metric-row">
+            <div class="mini-metric"><div class="val">95.7%</div><div class="lbl">YOLOv11n mAP@0.5</div></div>
+            <div class="mini-metric"><div class="val">87.10%</div><div class="lbl">Peak OCR Exact Match (10 cm)</div></div>
+            <div class="mini-metric"><div class="val">~30 FPS</div><div class="lbl">Multithreaded Camera Feed</div></div>
+            <div class="mini-metric"><div class="val">1.74 s</div><div class="lbl">Avg Verification Latency</div></div>
+          </div>
+          <p style="color: var(--muted); font-size: 0.94rem;">
+            Designed to eliminate manual inspection fatigue at high-risk PLTMG entry gates. The system enforces a two-layer defense-in-depth sequence: personnel must pass real-time PPE checks before asynchronous OCR validates their employee ID against a local SQLite database.
+          </p>
+          <div class="pipeline-steps">
+            <div class="step-box"><div class="step-num">Step 01</div><h4>PPE Detection</h4><p>YOLOv11n (imgsz=320) detects safety helmet, safety vest, and ID card in real time.</p></div>
+            <div class="step-box"><div class="step-num">Step 02</div><h4>Async OCR + Regex</h4><p>Background thread crops ID card, converts to grayscale ROI, runs EasyOCR + numeric Regex.</p></div>
+            <div class="step-box"><div class="step-num">Step 03</div><h4>Exact Match &amp; Gate</h4><p>SQLite exact-match check triggers Arduino Uno + USB relay to open servo gate or sound 12V alarm.</p></div>
+            <div class="step-box"><div class="step-num">Step 04</div><h4>HSE Audit Logging</h4><p>Parallel 0.17 s logging archives timestamped bounding-box snapshots into Streamlit dashboard.</p></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-benchmark">
+          <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 12px;">
+            Trained with transfer learning (150 epochs, batch size 16, AdamW, 167 curated PLTMG + secondary images via Roboflow). YOLOv11n outperformed YOLOv8 on strict bounding-box localization and helmet reliability while cutting background false positives in half.
+          </p>
+          <table>
+            <thead><tr><th>Evaluation Metric</th><th>YOLOv11n (Selected)</th><th>YOLOv8 (Baseline)</th></tr></thead>
+            <tbody>
+              <tr><td>mAP@0.5</td><td>95.7%</td><td>96.9%</td></tr>
+              <tr><td>mAP@0.5:0.95 (Strict IoU)</td><td class="highlight">76.5%</td><td>73.3%</td></tr>
+              <tr><td>Safety Vest &amp; ID Card Accuracy</td><td class="highlight">100% / 100%</td><td>100% / 100%</td></tr>
+              <tr><td>Safety Helmet Accuracy (Error Rate)</td><td class="highlight">91.0% (9.09%)</td><td>86.0% (13.6%)</td></tr>
+              <tr><td>Background False Positives</td><td class="highlight">3 events</td><td>6 events</td></tr>
+            </tbody>
+          </table>
+          <p style="color: var(--muted); font-size: 0.88rem; margin-top: 14px;">
+            <strong>OCR Evaluation (463 samples):</strong> Optimal at 10–20 cm perpendicular distance (71–87.10% Exact Match Rate in ideal &amp; low-light conditions). Any single-digit discrepancy returns 0% Exact Match and keeps the barrier gate locked.
+          </p>
+        </div>
+
+        <div class="tab-panel" id="tab-hardware">
+          <div class="exp-grid">
+            <div>
+              <h4 style="margin-bottom: 8px;">Electrical &amp; Control Architecture</h4>
+              <ul style="margin-left: 18px; color: var(--muted); font-size: 0.9rem;">
+                <li style="margin-bottom: 6px;"><strong>Dual-Rail Power Supply:</strong> 12V DC adapter powers warning indicators directly and feeds an <strong>LM2596 DC-DC buck converter</strong> calibrated to 5V DC for actuator logic.</li>
+                <li style="margin-bottom: 6px;"><strong>Relay Smart-Switch:</strong> 2-Channel USB Relay Ch-1 cuts 5V power to the <strong>MG996R metal-gear servo</strong> during standby to eliminate servo jitter; Ch-2 drives 12V red LED &amp; active buzzer.</li>
+                <li style="margin-bottom: 6px;"><strong>Common-Ground Serial Control:</strong> Arduino Uno R3 receives non-blocking commands over USB serial and executes a 5-second open/hold/close cycle without stalling the camera loop.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 style="margin-bottom: 8px;">Integration Test Results (30 Scenarios)</h4>
+              <table>
+                <thead><tr><th>Test Scenario</th><th>Trials</th><th>Pass Rate</th></tr></thead>
+                <tbody>
+                  <tr><td>Complete PPE + Valid ID → Gate Opens</td><td>10</td><td class="highlight">100%</td></tr>
+                  <tr><td>Missing Helmet/Vest → Bypass OCR, Locked</td><td>10</td><td class="highlight">100%</td></tr>
+                  <tr><td>Complete PPE + Invalid ID → Alarm &amp; Locked</td><td>10</td><td class="highlight">100%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-dashboard">
+          <p style="color: var(--muted); font-size: 0.93rem; margin-bottom: 12px;">
+            Built with <strong>Streamlit</strong> and embedded <strong>SQLite</strong> for zero-configuration deployment at security checkpoints, updating in <strong>0.17 s</strong> in parallel with gate actuation.
+          </p>
+          <ul style="margin-left: 18px; color: var(--muted); font-size: 0.92rem;">
+            <li style="margin-bottom: 6px;"><strong>Live Compliance KPIs:</strong> Real-time counters for Granted Access, PPE Violations, and Rejected ID Cards.</li>
+            <li style="margin-bottom: 6px;"><strong>Visual Evidence Logbook:</strong> Automatically saves timestamped <code>.jpg</code> captures with YOLOv11 bounding boxes for verifiable HSE audits.</li>
+            <li style="margin-bottom: 6px;"><strong>Search &amp; CSV Export:</strong> Filter history by worker name, ID number, or access status and export audit logs to <code>.csv</code> for Excel reporting.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-tag">Hardware &amp; Embedded</div>
+      <h2>Additional Engineering Projects</h2>
+      <div class="proj-grid">
+        <div class="card">
+          <div class="card-top"><h3>24 VDC to 220 VAC Interposing Relay (R&amp;D)</h3><span class="badge badge-amber">PLTMG R&amp;D</span></div>
+          <p style="color: var(--muted); font-size: 0.9rem;">Designed an interposing relay interface circuit during internship at PT Lamong Energi Indonesia to safely bridge 24 VDC control logic signals with 220 VAC industrial loads and provide electrical isolation.</p>
+          <div class="chips"><span class="chip">24 VDC / 220 VAC</span><span class="chip">Relay Logic</span><span class="chip">Control Interfacing</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3>Leakage-Current IoT Monitor</h3><span class="badge">Embedded IoT</span></div>
+          <p style="color: var(--muted); font-size: 0.9rem;">Developed an embedded sensing and remote monitoring prototype to measure electrical leakage current and support preventive electrical safety observation.</p>
+          <div class="chips"><span class="chip">Sensor Interfacing</span><span class="chip">IoT Monitoring</span><span class="chip">Electrical Safety</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3>IoT ESP32 Speaker</h3><span class="badge">Firmware</span></div>
+          <p style="color: var(--muted); font-size: 0.9rem;">Wrote C++ firmware for ESP32 (Arduino IDE) enabling networked audio output and wireless playback control.</p>
+          <div class="chips"><span class="chip">ESP32</span><span class="chip">C++</span><span class="chip">Arduino IDE</span></div>
+        </div>
+        <div class="card">
+          <div class="card-top"><h3>Analog Line Tracer</h3><span class="badge">Analog Circuit</span></div>
+          <p style="color: var(--muted); font-size: 0.9rem;">Designed, assembled, and tuned a pure analog sensor-and-comparator control circuit for autonomous line-tracking without a microcontroller.</p>
+          <div class="chips"><span class="chip">Analog Electronics</span><span class="chip">Circuit Tuning</span><span class="chip">Proteus</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-tag">Capabilities</div>
+      <h2>Technical Skills &amp; Credentials</h2>
+      <div class="skills-grid">
+        <div class="card">
+          <h3>Electrical &amp; Control</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Control Panel Maintenance</span>
+            <span class="skill-tag">Temperature Sensor Calibration</span>
+            <span class="skill-tag">Water pH Sensor Calibration</span>
+            <span class="skill-tag">24VDC / 220VAC Relay</span>
+            <span class="skill-tag">Siemens PLC (Coursework)</span>
+            <span class="skill-tag">Electrical Safety (K3)</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Embedded &amp; IoT</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Arduino Uno R3</span>
+            <span class="skill-tag">ESP32</span>
+            <span class="skill-tag">C / C++</span>
+            <span class="skill-tag">Sensor Interfacing</span>
+            <span class="skill-tag">Serial Communication</span>
+            <span class="skill-tag">DC-DC &amp; Relay Wiring</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Software &amp; Vision</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">YOLOv11</span>
+            <span class="skill-tag">OpenCV</span>
+            <span class="skill-tag">EasyOCR</span>
+            <span class="skill-tag">SQLite &amp; Streamlit</span>
+            <span class="skill-tag">AutoCAD &amp; Proteus</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-grid" style="margin-top: 16px;">
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <h3>Bachelor of Applied Engineering (D4) — Automation Engineering Technology</h3>
+              <div class="org">Institut Teknologi Sepuluh Nopember (ITS), Surabaya</div>
+            </div>
+            <span class="badge">Jul 2022 – Jul 2026</span>
+          </div>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;">Department of Electrical Automation Engineering, Faculty of Vocation · <strong>GPA 3.34 / 4.00</strong></p>
+        </div>
+        <div class="card">
+          <div class="card-top"><div><h3>Certifications &amp; Additional Experience</h3><div class="org">K3 Safety &amp; Remote Collaboration</div></div></div>
+          <ul style="margin-top: 6px;">
+            <li><strong>K3 (Occupational Safety &amp; Health) Training</strong> — ITS (2024)</li>
+            <li><strong>Remote Senior Video Editor (Part-time)</strong> — EVOS E-Sports (May 2025 – Present)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-box">
+        <div>
+          <div class="section-tag">Get In Touch</div>
+          <h2 style="margin-bottom: 6px;">Ready for Site, Shift, or Plant Assignments</h2>
+          <p style="color: var(--muted); font-size: 0.94rem;">Based in Surabaya, East Java, Indonesia · Open to relocation across Indonesia.</p>
+        </div>
+        <div class="cta-row" style="margin-bottom: 0;">
+          <a class="btn btn-primary" href="mailto:ismailadrianputrayuniardi@gmail.com">ismailadrianputrayuniardi@gmail.com</a>
+          <a class="btn btn-secondary" href="https://linkedin.com/in/ismailadrian" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-secondary" href="https://github.com/ismailadrianputrayuniardi" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Ismail Adrian Putra Yuniardi · Electrical Automation Engineer</footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        panels.forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
